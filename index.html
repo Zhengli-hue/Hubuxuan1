@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>虎步轩 - 精致传承，永恒优雅</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --jade-green: #1B3B36;
+            --warm-gold: #D4AF37;
+            --ivory: #F8F6F0;
+            --charcoal: #2C2C2C;
+            --warm-beige: #E8E2D5;
+            --cinnabar: #C73E1D;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, var(--ivory) 0%, var(--warm-beige) 100%);
+            color: var(--charcoal);
+        }
+        
+        .hero-title {
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--jade-green), var(--warm-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .brand-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            color: var(--jade-green);
+        }
+        
+        .section-title {
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 600;
+            color: var(--jade-green);
+        }
+        
+        .gold-accent {
+            color: var(--warm-gold);
+        }
+        
+        .jade-bg {
+            background-color: var(--jade-green);
+        }
+        
+        .gold-bg {
+            background-color: var(--warm-gold);
+        }
+        
+        .ivory-bg {
+            background-color: var(--ivory);
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--jade-green) 0%, var(--warm-gold) 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(27, 59, 54, 0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, var(--jade-green), var(--warm-gold));
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(27, 59, 54, 0.3);
+        }
+        
+        .floating-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--warm-gold);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.6; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 1; }
+        }
+        
+        .text-gradient {
+            background: linear-gradient(45deg, var(--jade-green), var(--warm-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .splide__slide img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        
+        .nav-bottom {
+            background: rgba(248, 246, 240, 0.95);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(27, 59, 54, 0.1);
+        }
+        
+        .nav-item {
+            color: var(--jade-green);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            color: var(--warm-gold);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center px-4 py-8">
+        <div class="floating-particles">
+            <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+            <div class="particle" style="left: 20%; animation-delay: 1s;"></div>
+            <div class="particle" style="left: 30%; animation-delay: 2s;"></div>
+            <div class="particle" style="left: 40%; animation-delay: 3s;"></div>
+            <div class="particle" style="left: 50%; animation-delay: 4s;"></div>
+            <div class="particle" style="left: 60%; animation-delay: 5s;"></div>
+            <div class="particle" style="left: 70%; animation-delay: 1.5s;"></div>
+            <div class="particle" style="left: 80%; animation-delay: 2.5s;"></div>
+            <div class="particle" style="left: 90%; animation-delay: 3.5s;"></div>
+        </div>
+        
+        <div class="text-center z-10 max-w-4xl mx-auto">
+            <div class="mb-8">
+                <img src="brand-logo.png" alt="虎步轩" class="w-24 h-24 mx-auto mb-6 opacity-0" id="brandLogo">
+                <h1 class="hero-title text-4xl md:text-6xl mb-4 opacity-0" id="heroTitle">虎步轩</h1>
+                <p class="brand-title text-lg md:text-xl mb-6 opacity-0" id="heroSubtitle">精致传承，永恒优雅</p>
+                <p class="text-sm md:text-base text-gray-600 max-w-2xl mx-auto leading-relaxed opacity-0" id="heroDescription">
+                    将非遗虎头鞋的传统工艺与现代时尚完美融合，为每一个珍贵时刻打造独一无二的成长礼物
+                </p>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center opacity-0" id="heroButtons">
+                <button class="btn-primary px-8 py-3 rounded-full text-sm font-medium" onclick="scrollToProducts()">
+                    探索产品
+                </button>
+                <button class="border-2 border-jade text-jade px-8 py-3 rounded-full text-sm font-medium hover:bg-jade hover:text-white transition-all duration-300" onclick="openARMeasure()">
+                    AR量体试鞋
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Showcase -->
+    <section class="py-16 px-4" id="products">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="section-title text-2xl md:text-3xl mb-4">精选系列</h2>
+                <p class="text-gray-600 text-sm max-w-2xl mx-auto">
+                    每一双虎头鞋都承载着传统工艺的精髓，为宝宝的成长之路增添独特的文化印记
+                </p>
+            </div>
+            
+            <div class="splide" id="productSlider">
+                <div class="splide__track">
+                    <ul class="splide__list">
+                        <li class="splide__slide">
+                            <div class="card-hover bg-white rounded-2xl p-6 shadow-lg">
+                                <img src="https://kimi-web-img.moonshot.cn/img/en.chinaculture.org/33f173da0963b0c138378376614bca6086eccdaa.jpg" alt="经典红金虎头鞋" class="w-full h-48 object-cover rounded-xl mb-4">
+                                <h3 class="section-title text-lg mb-2">经典红金系列</h3>
+                                <p class="text-gray-600 text-sm mb-4">传统红金配色，寓意吉祥如意</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="gold-accent font-semibold">¥288</span>
+                                    <button class="text-jade text-sm font-medium hover:text-gold transition-colors">查看详情</button>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="splide__slide">
+                            <div class="card-hover bg-white rounded-2xl p-6 shadow-lg">
+                                <img src="https://kimi-web-img.moonshot.cn/img/img.alicdn.com/509158174a0592b22a7dc9aaa719ab7e3bec9ac0.jpg" alt="青花瓷虎头鞋" class="w-full h-48 object-cover rounded-xl mb-4">
+                                <h3 class="section-title text-lg mb-2">青花瓷系列</h3>
+                                <p class="text-gray-600 text-sm mb-4">青花瓷纹样，典雅高贵</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="gold-accent font-semibold">¥328</span>
+                                    <button class="text-jade text-sm font-medium hover:text-gold transition-colors">查看详情</button>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="splide__slide">
+                            <div class="card-hover bg-white rounded-2xl p-6 shadow-lg">
+                                <img src="https://kimi-web-img.moonshot.cn/img/www.chinasprout.com/7fbd6facf54bdf2c1f9bac7d6bbc2f1781406750.jpg" alt="生肖定制虎头鞋" class="w-full h-48 object-cover rounded-xl mb-4">
+                                <h3 class="section-title text-lg mb-2">生肖定制系列</h3>
+                                <p class="text-gray-600 text-sm mb-4">个性化生肖图案，独一无二</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="gold-accent font-semibold">¥398</span>
+                                    <button class="text-jade text-sm font-medium hover:text-gold transition-colors">查看详情</button>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="splide__slide">
+                            <div class="card-hover bg-white rounded-2xl p-6 shadow-lg">
+                                <img src="https://kimi-web-img.moonshot.cn/img/i.etsystatic.com/20290990200a9cdd987b1de6624703792e384402.jpg" alt="刺绣工艺虎头鞋" class="w-full h-48 object-cover rounded-xl mb-4">
+                                <h3 class="section-title text-lg mb-2">精品刺绣系列</h3>
+                                <p class="text-gray-600 text-sm mb-4">精湛刺绣工艺，艺术收藏</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="gold-accent font-semibold">¥468</span>
+                                    <button class="text-jade text-sm font-medium hover:text-gold transition-colors">查看详情</button>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Values -->
+    <section class="py-16 px-4 jade-bg text-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl md:text-3xl font-bold mb-4">品牌价值</h2>
+                <p class="text-gray-200 text-sm max-w-2xl mx-auto">
+                    传承千年的手工艺，为现代家庭带来温暖与祝福
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 gold-bg rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">👑</span>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">非遗传承</h3>
+                    <p class="text-gray-200 text-sm leading-relaxed">
+                        传承国家级非物质文化遗产，每一针每一线都承载着深厚的文化底蕴
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 gold-bg rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">🎨</span>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">手工制作</h3>
+                    <p class="text-gray-200 text-sm leading-relaxed">
+                        资深绣娘纯手工制作，每一双都是独一无二的艺术品
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 gold-bg rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">🌟</span>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">品质保证</h3>
+                    <p class="text-gray-200 text-sm leading-relaxed">
+                        选用最优质的面料和材料，确保每一双鞋的舒适度和耐用性
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Features -->
+    <section class="py-16 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="section-title text-2xl md:text-3xl mb-4">智能体验</h2>
+                <p class="text-gray-600 text-sm max-w-2xl mx-auto">
+                    运用现代科技，为您提供更加便捷和个性化的购物体验
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="card-hover bg-white rounded-2xl p-6 shadow-lg">
+                    <div class="w-12 h-12 jade-bg rounded-lg flex items-center justify-center mb-4">
+                        <span class="text-white text-xl">📱</span>
+                    </div>
+                    <h3 class="section-title text-lg mb-3">AR量体试鞋</h3>
+                    <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                        通过手机摄像头智能测量宝宝脚长，推荐最适合的尺码，避免尺寸不合的烦恼
+                    </p>
+                    <button class="btn-primary px-6 py-2 rounded-full text-sm" onclick="openARMeasure()">
+                        立即体验
+                    </button>
+                </div>
+                
+                <div class="card-hover bg-white rounded-2xl p-6 shadow-lg">
+                    <div class="w-12 h-12 jade-bg rounded-lg flex items-center justify-center mb-4">
+                        <span class="text-white text-xl">🔮</span>
+                    </div>
+                    <h3 class="section-title text-lg mb-3">生肖运势签</h3>
+                    <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                        根据宝宝的生肖和出生日期，生成专属的运势签文，为成长之路送上美好祝福
+                    </p>
+                    <button class="btn-primary px-6 py-2 rounded-full text-sm" onclick="generateFortune()">
+                        生成运势签
+                    </button>
+                </div>
+                
+                <div class="card-hover bg-white rounded-2xl p-6 shadow-lg">
+                    <div class="w-12 h-12 jade-bg rounded-lg flex items-center justify-center mb-4">
+                        <span class="text-white text-xl">📺</span>
+                    </div>
+                    <h3 class="section-title text-lg mb-3">绣娘直播</h3>
+                    <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                        观看资深绣娘现场制作虎头鞋，了解每一道工序的精湛技艺
+                    </p>
+                    <button class="btn-primary px-6 py-2 rounded-full text-sm" onclick="openLiveStream()">
+                        观看直播
+                    </button>
+                </div>
+                
+                <div class="card-hover bg-white rounded-2xl p-6 shadow-lg">
+                    <div class="w-12 h-12 jade-bg rounded-lg flex items-center justify-center mb-4">
+                        <span class="text-white text-xl">📖</span>
+                    </div>
+                    <h3 class="section-title text-lg mb-3">成长纪念册</h3>
+                    <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                        记录宝宝成长的每一个珍贵瞬间，将虎头鞋的美好回忆永久保存
+                    </p>
+                    <button class="btn-primary px-6 py-2 rounded-full text-sm" onclick="openMemoryBook()">
+                        创建纪念册
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <nav class="nav-bottom fixed bottom-0 left-0 right-0 z-50">
+        <div class="flex justify-around items-center py-3 px-4">
+            <a href="index.html" class="nav-item active flex flex-col items-center">
+                <span class="text-lg mb-1">🏠</span>
+                <span class="text-xs">首页</span>
+            </a>
+            <a href="products.html" class="nav-item flex flex-col items-center">
+                <span class="text-lg mb-1">👟</span>
+                <span class="text-xs">产品</span>
+            </a>
+            <a href="story.html" class="nav-item flex flex-col items-center">
+                <span class="text-lg mb-1">📚</span>
+                <span class="text-xs">品牌故事</span>
+            </a>
+            <a href="profile.html" class="nav-item flex flex-col items-center">
+                <span class="text-lg mb-1">👤</span>
+                <span class="text-xs">我的</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Add bottom padding to prevent content being hidden behind nav -->
+    <div class="h-20"></div>
+
+    <script>
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hero section animations
+            anime.timeline({
+                easing: 'easeOutExpo',
+                duration: 1000
+            })
+            .add({
+                targets: '#brandLogo',
+                opacity: [0, 1],
+                scale: [0.5, 1],
+                duration: 800
+            })
+            .add({
+                targets: '#heroTitle',
+                opacity: [0, 1],
+                translateY: [50, 0],
+                duration: 600
+            }, '-=500')
+            .add({
+                targets: '#heroSubtitle',
+                opacity: [0, 1],
+                translateY: [30, 0],
+                duration: 500
+            }, '-=400')
+            .add({
+                targets: '#heroDescription',
+                opacity: [0, 1],
+                translateY: [20, 0],
+                duration: 400
+            }, '-=300')
+            .add({
+                targets: '#heroButtons',
+                opacity: [0, 1],
+                translateY: [20, 0],
+                duration: 400
+            }, '-=200');
+
+            // Initialize product slider
+            new Splide('#productSlider', {
+                type: 'loop',
+                perPage: 1,
+                perMove: 1,
+                gap: '1rem',
+                autoplay: true,
+                interval: 4000,
+                pauseOnHover: true,
+                breakpoints: {
+                    768: {
+                        perPage: 1
+                    }
+                }
+            }).mount();
+
+            // Animate cards on scroll
+            const cards = document.querySelectorAll('.card-hover');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        anime({
+                            targets: entry.target,
+                            opacity: [0, 1],
+                            translateY: [50, 0],
+                            duration: 800,
+                            easing: 'easeOutQuad'
+                        });
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                observer.observe(card);
+            });
+        });
+
+        // Interactive functions
+        function scrollToProducts() {
+            document.getElementById('products').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        function openARMeasure() {
+            alert('AR量体功能即将推出，敬请期待！');
+        }
+
+        function generateFortune() {
+            const fortunes = [
+                "小虎生威，步步高升，前程似锦",
+                "虎虎生风，健康成长，福星高照",
+                "虎头虎脑，聪明伶俐，吉祥如意",
+                "虎步生风，一帆风顺，万事如意"
+            ];
+            const randomFortune = fortunes[Math.floor(Math.random() * fortunes.length)];
+            alert(`🎊 宝宝运势签 🎊\n\n${randomFortune}\n\n愿宝宝健康成长，前程似锦！`);
+        }
+
+        function openLiveStream() {
+            alert('绣娘直播即将开始，请稍候...');
+        }
+
+        function openMemoryBook() {
+            alert('成长纪念册功能开发中，敬请期待！');
+        }
+    </script>
+</body>
+</html>

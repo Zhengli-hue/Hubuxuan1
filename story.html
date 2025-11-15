@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>品牌故事 - 虎步轩</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --jade-green: #1B3B36;
+            --warm-gold: #D4AF37;
+            --ivory: #F8F6F0;
+            --charcoal: #2C2C2C;
+            --warm-beige: #E8E2D5;
+            --cinnabar: #C73E1D;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, var(--ivory) 0%, var(--warm-beige) 100%);
+            color: var(--charcoal);
+        }
+        
+        .brand-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            color: var(--jade-green);
+        }
+        
+        .section-title {
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 600;
+            color: var(--jade-green);
+        }
+        
+        .story-title {
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 700;
+            color: var(--jade-green);
+        }
+        
+        .gold-accent {
+            color: var(--warm-gold);
+        }
+        
+        .jade-bg {
+            background-color: var(--jade-green);
+        }
+        
+        .gold-bg {
+            background-color: var(--warm-gold);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, var(--jade-green), var(--warm-gold));
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(27, 59, 54, 0.3);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(27, 59, 54, 0.15);
+        }
+        
+        .nav-bottom {
+            background: rgba(248, 246, 240, 0.95);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(27, 59, 54, 0.1);
+        }
+        
+        .nav-item {
+            color: var(--jade-green);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            color: var(--warm-gold);
+        }
+        
+        .timeline {
+            position: relative;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--warm-gold);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 1rem;
+            width: 12px;
+            height: 12px;
+            background: var(--warm-gold);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+        
+        .timeline-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 20px rgba(27, 59, 54, 0.1);
+            width: 45%;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+            margin-right: 55%;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 55%;
+        }
+        
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--jade-green) 0%, var(--warm-gold) 100%);
+            color: white;
+        }
+        
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .floating-element {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 1rem;
+            }
+            
+            .timeline-item::before {
+                left: 1rem;
+            }
+            
+            .timeline-content {
+                width: calc(100% - 3rem);
+                margin-left: 3rem !important;
+                margin-right: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="pb-20">
+    <!-- Hero Section -->
+    <section class="hero-section relative py-16 px-4 overflow-hidden">
+        <div class="floating-elements">
+            <div class="floating-element text-6xl" style="top: 10%; left: 10%; animation-delay: 0s;">🐅</div>
+            <div class="floating-element text-4xl" style="top: 20%; right: 15%; animation-delay: 2s;">👑</div>
+            <div class="floating-element text-5xl" style="bottom: 20%; left: 20%; animation-delay: 4s;">🎨</div>
+            <div class="floating-element text-4xl" style="bottom: 30%; right: 10%; animation-delay: 6s;">🌟</div>
+        </div>
+        
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <h1 class="story-title text-3xl md:text-4xl mb-4">品牌故事</h1>
+            <p class="text-lg md:text-xl mb-6 opacity-90">传承千年工艺，守护文化瑰宝</p>
+            <p class="text-sm md:text-base max-w-2xl mx-auto leading-relaxed opacity-80">
+                虎步轩不仅仅是一个品牌，更是中华传统文化的守护者和传承者。
+                我们将千年的手工艺与现代生活完美融合，为每一个家庭带来温暖与祝福。
+            </p>
+        </div>
+    </section>
+
+    <!-- Brand Origin -->
+    <section class="py-16 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="section-title text-2xl md:text-3xl mb-4">品牌起源</h2>
+                <p class="text-gray-600 text-sm max-w-2xl mx-auto">
+                    每一个伟大的品牌都有一个动人的开始，虎步轩的故事源于对传统文化的深深敬意
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="card-hover bg-white rounded-2xl p-8 shadow-lg">
+                    <img src="https://kimi-web-img.moonshot.cn/img/en.people.cn/2ae91644488a59cc65bde77a18502578105a6316.jpg" alt="传统工艺" class="w-full h-48 object-cover rounded-xl mb-6">
+                    <h3 class="section-title text-xl mb-4">非遗传承的使命</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        虎头鞋制作技艺被列入国家级非物质文化遗产名录，承载着深厚的文化内涵和民间智慧。
+                        然而，这项珍贵的技艺正面临传承困境，传承人高龄化、年轻群体认知度低等问题日益突出。
+                    </p>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        虎步轩的诞生，正是为了守护这份文化瑰宝，让传统工艺在现代生活中焕发新的生机。
+                    </p>
+                </div>
+                
+                <div class="card-hover bg-white rounded-2xl p-8 shadow-lg">
+                    <img src="https://kimi-web-img.moonshot.cn/img/i.etsystatic.com/1c28ef6bce35750f3b36a79f9409cb66d5df9935.jpg" alt="现代创新" class="w-full h-48 object-cover rounded-xl mb-6">
+                    <h3 class="section-title text-xl mb-4">现代生活的融合</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        我们深知，传统文化的传承需要与时俱进。虎步轩将传统虎头鞋的制作工艺与现代设计理念相结合，
+                        在保持文化内涵的同时，更加注重产品的实用性和美观性。
+                    </p>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        每一双虎头鞋都是传统与现代的完美融合，既承载着美好的寓意，又符合现代家庭的审美需求。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cultural Heritage Timeline -->
+    <section class="py-16 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="section-title text-2xl md:text-3xl mb-4">文化传承时间线</h2>
+                <p class="text-gray-600 text-sm max-w-2xl mx-auto">
+                    从古代的民间习俗到现代的非遗文化，虎头鞋承载着千年的历史记忆
+                </p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content card-hover">
+                        <h3 class="section-title text-lg mb-3">古代起源</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-3">
+                            虎头鞋起源于中国古代的民间习俗，最早可追溯至唐宋时期。
+                            当时人们相信老虎具有驱邪避灾的神奇力量，因此为孩童制作虎头鞋，祈求平安健康。
+                        </p>
+                        <span class="text-xs text-gray-500">唐宋时期 (618-1279年)</span>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content card-hover">
+                        <h3 class="section-title text-lg mb-3">民间传承</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-3">
+                            明清时期，虎头鞋制作技艺在民间广泛流传，每个地区都形成了独特的制作风格。
+                            母亲和祖母们亲手为新生儿制作虎头鞋，寄托着对下一代的美好祝愿。
+                        </p>
+                        <span class="text-xs text-gray-500">明清时期 (1368-1912年)</span>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content card-hover">
+                        <h3 class="section-title text-lg mb-3">工艺发展</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-3">
+                            近现代时期，虎头鞋的制作工艺不断完善，刺绣技法更加精湛，
+                            图案设计更加丰富，成为中国传统手工艺的重要组成部分。
+                        </p>
+                        <span class="text-xs text-gray-500">近现代 (1912-2000年)</span>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content card-hover">
+                        <h3 class="section-title text-lg mb-3">非遗保护</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-3">
+                            2008年，虎头鞋制作技艺被列入国家级非物质文化遗产名录，
+                            得到了政府和社会各界的重视和保护，传承工作进入新的阶段。
+                        </p>
+                        <span class="text-xs text-gray-500">2008年</span>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content card-hover">
+                        <h3 class="section-title text-lg mb-3">品牌创新</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-3">
+                            虎步轩品牌成立，致力于将传统虎头鞋工艺与现代生活相结合，
+                            通过创新设计和现代营销，让非遗文化在新时代焕发新的生机。
+                        </p>
+                        <span class="text-xs text-gray-500">2024年</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Craftsmanship -->
+    <section class="py-16 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="section-title text-2xl md:text-3xl mb-4">精湛工艺</h2>
+                <p class="text-gray-600 text-sm max-w-2xl mx-auto">
+                    每一双虎头鞋都经过多道工序精心制作，体现了传统手工艺的精髓
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center card-hover bg-white rounded-2xl p-6 shadow-lg">
+                    <div class="w-16 h-16 jade-bg rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white text-2xl">✂️</span>
+                    </div>
+                    <h3 class="section-title text-lg mb-3">精选面料</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        选用最优质的丝绸、棉布等材料，确保每一双鞋的舒适度和耐用性
+                    </p>
+                </div>
+                
+                <div class="text-center card-hover bg-white rounded-2xl p-6 shadow-lg">
+                    <div class="w-16 h-16 jade-bg rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white text-2xl">🧵</span>
+                    </div>
+                    <h3 class="section-title text-lg mb-3">手工刺绣</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        资深绣娘运用传统刺绣技法，每一针都凝聚着匠心和智慧
+                    </p>
+                </div>
+                
+                <div class="text-center card-hover bg-white rounded-2xl p-6 shadow-lg">
+                    <div class="w-16 h-16 jade-bg rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white text-2xl">🎨</span>
+                    </div>
+                    <h3 class="section-title text-lg mb-3">图案设计</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        融合传统寓意和现代审美，每个图案都承载着美好的祝福
+                    </p>
+                </div>
+                
+                <div class="text-center card-hover bg-white rounded-2xl p-6 shadow-lg">
+                    <div class="w-16 h-16 jade-bg rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white text-2xl">👑</span>
+                    </div>
+                    <h3 class="section-title text-lg mb-3">品质检验</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        严格的品质控制流程，确保每一双鞋都达到最高标准
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Master Craftsmen -->
+    <section class="py-16 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="section-title text-2xl md:text-3xl mb-4">传承大师</h2>
+                <p class="text-gray-600 text-sm max-w-2xl mx-auto">
+                    每一位绣娘都是非遗文化的守护者，用一生的时间精进这门古老的手艺
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="card-hover bg-gray-50 rounded-2xl p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 jade-bg rounded-full flex items-center justify-center mr-4">
+                            <span class="text-white text-2xl">👵</span>
+                        </div>
+                        <div>
+                            <h3 class="section-title text-lg">李绣娘</h3>
+                            <p class="text-gray-600 text-sm">非遗传承人 · 50年经验</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        李绣娘是国家级非物质文化遗产虎头鞋制作技艺的代表性传承人，从15岁开始学习这门手艺，
+                        至今已有50多年的制作经验。她的作品以针法细腻、图案精美而著称。
+                    </p>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        "每一双虎头鞋都承载着母亲对孩子的爱，我希望通过我的双手，
+                        将这份爱和祝福传递给更多的家庭。"
+                    </p>
+                </div>
+                
+                <div class="card-hover bg-gray-50 rounded-2xl p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 jade-bg rounded-full flex items-center justify-center mr-4">
+                            <span class="text-white text-2xl">👩</span>
+                        </div>
+                        <div>
+                            <h3 class="section-title text-lg">王巧手</h3>
+                            <p class="text-gray-600 text-sm">工艺大师 · 30年经验</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        王巧手是虎头鞋制作技艺的杰出传承人，她不仅继承了传统技法，
+                        还在图案设计和色彩搭配方面进行了创新，使虎头鞋更加符合现代审美。
+                    </p>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        "传统工艺需要与时俱进，我会在保持传统精髓的基础上，
+                        加入更多现代元素，让年轻人也喜欢虎头鞋。"
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Vision -->
+    <section class="py-16 px-4 jade-bg text-white">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="text-2xl md:text-3xl font-bold mb-6">品牌愿景</h2>
+            <p class="text-lg mb-8 opacity-90">让非遗文化在现代生活中焕发新的生机</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="w-16 h-16 gold-bg rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">🌍</span>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3">文化传承</h3>
+                    <p class="text-sm opacity-80 leading-relaxed">
+                        让虎头鞋制作技艺得到更好的保护和传承，不让这份珍贵的文化遗产流失
+                    </p>
+                </div>
+                
+                <div>
+                    <div class="w-16 h-16 gold-bg rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">💝</span>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3">情感连接</h3>
+                    <p class="text-sm opacity-80 leading-relaxed">
+                        通过虎头鞋传递长辈对晚辈的爱，让每个家庭都能感受到传统文化的温暖
+                    </p>
+                </div>
+                
+                <div>
+                    <div class="w-16 h-16 gold-bg rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">🚀</span>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3">创新发展</h3>
+                    <p class="text-sm opacity-80 leading-relaxed">
+                        在保持传统精髓的基础上不断创新，让非遗文化更好地融入现代生活
+                    </p>
+                </div>
+            </div>
+            
+            <div class="mt-12">
+                <button class="gold-bg text-jade px-8 py-3 rounded-full font-semibold hover:bg-yellow-400 transition-colors" onclick="joinMission()">
+                    加入我们的使命
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <nav class="nav-bottom fixed bottom-0 left-0 right-0 z-50">
+        <div class="flex justify-around items-center py-3 px-4">
+            <a href="index.html" class="nav-item flex flex-col items-center">
+                <span class="text-lg mb-1">🏠</span>
+                <span class="text-xs">首页</span>
+            </a>
+            <a href="products.html" class="nav-item flex flex-col items-center">
+                <span class="text-lg mb-1">👟</span>
+                <span class="text-xs">产品</span>
+            </a>
+            <a href="story.html" class="nav-item active flex flex-col items-center">
+                <span class="text-lg mb-1">📚</span>
+                <span class="text-xs">品牌故事</span>
+            </a>
+            <a href="profile.html" class="nav-item flex flex-col items-center">
+                <span class="text-lg mb-1">👤</span>
+                <span class="text-xs">我的</span>
+            </a>
+        </div>
+    </nav>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate timeline items on scroll
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        anime({
+                            targets: entry.target.querySelector('.timeline-content'),
+                            opacity: [0, 1],
+                            translateX: entry.target.querySelector('.timeline-content').style.marginLeft === '55%' ? [100, 0] : [-100, 0],
+                            duration: 800,
+                            easing: 'easeOutQuad'
+                        });
+                    }
+                });
+            });
+
+            timelineItems.forEach(item => {
+                item.querySelector('.timeline-content').style.opacity = '0';
+                observer.observe(item);
+            });
+
+            // Animate cards on scroll
+            const cards = document.querySelectorAll('.card-hover');
+            const cardObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        anime({
+                            targets: entry.target,
+                            opacity: [0, 1],
+                            translateY: [50, 0],
+                            duration: 800,
+                            easing: 'easeOutQuad'
+                        });
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                cardObserver.observe(card);
+            });
+        });
+
+        function joinMission() {
+            alert('感谢您的关注！\n\n您可以通过以下方式支持我们的使命：\n• 购买虎步轩产品\n• 分享我们的品牌故事\n• 参与非遗文化活动\n• 关注传统文化保护\n\n让我们一起守护这份珍贵的文化遗产！');
+        }
+    </script>
+</body>
+</html>

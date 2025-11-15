@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心 - 虎步轩</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --jade-green: #1B3B36;
+            --warm-gold: #D4AF37;
+            --ivory: #F8F6F0;
+            --charcoal: #2C2C2C;
+            --warm-beige: #E8E2D5;
+            --cinnabar: #C73E1D;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, var(--ivory) 0%, var(--warm-beige) 100%);
+            color: var(--charcoal);
+        }
+        
+        .brand-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            color: var(--jade-green);
+        }
+        
+        .section-title {
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 600;
+            color: var(--jade-green);
+        }
+        
+        .gold-accent {
+            color: var(--warm-gold);
+        }
+        
+        .jade-bg {
+            background-color: var(--jade-green);
+        }
+        
+        .gold-bg {
+            background-color: var(--warm-gold);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, var(--jade-green), var(--warm-gold));
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(27, 59, 54, 0.3);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(27, 59, 54, 0.15);
+        }
+        
+        .nav-bottom {
+            background: rgba(248, 246, 240, 0.95);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(27, 59, 54, 0.1);
+        }
+        
+        .nav-item {
+            color: var(--jade-green);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            color: var(--warm-gold);
+        }
+        
+        .profile-header {
+            background: linear-gradient(135deg, var(--jade-green) 0%, var(--warm-gold) 100%);
+            color: white;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(27, 59, 54, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(27, 59, 54, 0.15);
+        }
+        
+        .memory-item {
+            background: white;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 10px rgba(27, 59, 54, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .memory-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(27, 59, 54, 0.15);
+        }
+        
+        .fortune-card {
+            background: linear-gradient(135deg, var(--warm-gold) 0%, #F4D03F 100%);
+            color: var(--jade-green);
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .fortune-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        .progress-bar {
+            background: var(--warm-beige);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(45deg, var(--jade-green), var(--warm-gold));
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        
+        .notification-badge {
+            background: var(--cinnabar);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: -8px;
+            right: -8px;
+        }
+    </style>
+</head>
+<body class="pb-20">
+    <!-- Profile Header -->
+    <section class="profile-header py-8 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex items-center mb-6">
+                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center mr-4">
+                    <span class="text-3xl">👶</span>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold mb-1">宝妈小禾</h1>
+                    <p class="text-sm opacity-90">宝宝6个月 · 已购买3双虎头鞋</p>
+                    <p class="text-xs opacity-75">会员等级：金虎会员</p>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-3 gap-4 text-center">
+                <div>
+                    <div class="text-2xl font-bold">3</div>
+                    <div class="text-xs opacity-75">订单数量</div>
+                </div>
+                <div>
+                    <div class="text-2xl font-bold">12</div>
+                    <div class="text-xs opacity-75">成长记录</div>
+                </div>
+                <div>
+                    <div class="text-2xl font-bold">8</div>
+                    <div class="text-xs opacity-75">运势签收藏</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="py-6 px-4 -mt-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <button class="feature-card text-center" onclick="openARMeasure()">
+                    <div class="w-12 h-12 jade-bg rounded-lg flex items-center justify-center mx-auto mb-2">
+                        <span class="text-white text-xl">📱</span>
+                    </div>
+                    <h3 class="text-sm font-medium mb-1">AR量体</h3>
+                    <p class="text-xs text-gray-500">智能测量</p>
+                </button>
+                
+                <button class="feature-card text-center" onclick="generateFortune()">
+                    <div class="w-12 h-12 jade-bg rounded-lg flex items-center justify-center mx-auto mb-2">
+                        <span class="text-white text-xl">🔮</span>
+                    </div>
+                    <h3 class="text-sm font-medium mb-1">运势签</h3>
+                    <p class="text-xs text-gray-500">生成运势</p>
+                </button>
+                
+                <button class="feature-card text-center" onclick="openLiveStream()">
+                    <div class="w-12 h-12 jade-bg rounded-lg flex items-center justify-center mx-auto mb-2">
+                        <span class="text-white text-xl">📺</span>
+                    </div>
+                    <h3 class="text-sm font-medium mb-1">绣娘直播</h3>
+                    <p class="text-xs text-gray-500">观看制作</p>
+                </button>
+                
+                <button class="feature-card text-center relative" onclick="viewNotifications()">
+                    <div class="w-12 h-12 jade-bg rounded-lg flex items-center justify-center mx-auto mb-2">
+                        <span class="text-white text-xl">🔔</span>
+                    </div>
+                    <div class="notification-badge">3</div>
+                    <h3 class="text-sm font-medium mb-1">消息通知</h3>
+                    <p class="text-xs text-gray-500">最新动态</p>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Current Order Status -->
+    <section class="py-4 px-4">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="section-title text-lg mb-4">当前订单</h2>
+            <div class="memory-item">
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <h3 class="font-medium text-sm">生肖定制虎头鞋</h3>
+                        <p class="text-xs text-gray-500">订单号：HX2024102801</p>
+                    </div>
+                    <span class="text-xs gold-accent font-medium">制作中</span>
+                </div>
+                <div class="progress-bar mb-2">
+                    <div class="progress-fill" style="width: 60%"></div>
+                </div>
+                <div class="flex justify-between text-xs text-gray-500">
+                    <span>预计完成：3天后</span>
+                    <span>60% 完成度</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Growth Memory Book -->
+    <section class="py-4 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="section-title text-lg">成长纪念册</h2>
+                <button class="btn-primary px-4 py-2 rounded-full text-xs" onclick="addMemory()">
+                    + 添加记录
+                </button>
+            </div>
+            
+            <div class="memory-item">
+                <div class="flex items-start">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.chinasprout.com/7fbd6facf54bdf2c1f9bac7d6bbc2f1781406750.jpg" alt="宝宝成长记录" class="w-16 h-16 object-cover rounded-lg mr-3">
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between mb-1">
+                            <h3 class="font-medium text-sm">第一次穿鞋</h3>
+                            <span class="text-xs text-gray-500">2024-10-20</span>
+                        </div>
+                        <p class="text-xs text-gray-600 mb-2">宝宝第一次穿上虎头鞋，开心得不得了，一直在笑。</p>
+                        <div class="flex items-center text-xs text-gray-500">
+                            <span>👶 6个月12天</span>
+                            <span class="mx-2">•</span>
+                            <span>📍 客厅</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="memory-item">
+                <div class="flex items-start">
+                    <img src="https://kimi-web-img.moonshot.cn/img/i.etsystatic.com/20290990200a9cdd987b1de6624703792e384402.jpg" alt="宝宝成长记录" class="w-16 h-16 object-cover rounded-lg mr-3">
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between mb-1">
+                            <h3 class="font-medium text-sm">百日庆典</h3>
+                            <span class="text-xs text-gray-500">2024-10-15</span>
+                        </div>
+                        <p class="text-xs text-gray-600 mb-2">宝宝百日宴，穿着新定制的虎头鞋，收到了很多祝福。</p>
+                        <div class="flex items-center text-xs text-gray-500">
+                            <span>👶 3个月20天</span>
+                            <span class="mx-2">•</span>
+                            <span>📍 酒店</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="memory-item">
+                <div class="flex items-start">
+                    <img src="https://kimi-web-img.moonshot.cn/img/en.chinaculture.org/33f173da0963b0c138378376614bca6086eccdaa.jpg" alt="宝宝成长记录" class="w-16 h-16 object-cover rounded-lg mr-3">
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between mb-1">
+                            <h3 class="font-medium text-sm">满月礼物</h3>
+                            <span class="text-xs text-gray-500">2024-09-25</span>
+                        </div>
+                        <p class="text-xs text-gray-600 mb-2">奶奶送的满月礼物，第一双虎头鞋，寓意平安健康。</p>
+                        <div class="flex items-center text-xs text-gray-500">
+                            <span>👶 1个月</span>
+                            <span class="mx-2">•</span>
+                            <span>📍 家中</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fortune Collection -->
+    <section class="py-4 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="section-title text-lg">运势签收藏</h2>
+                <button class="btn-primary px-4 py-2 rounded-full text-xs" onclick="generateFortune()">
+                    🎲 抽新签
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="fortune-card">
+                    <div class="relative z-10">
+                        <div class="text-2xl mb-2">🎊</div>
+                        <h3 class="font-bold text-lg mb-2">小虎生威</h3>
+                        <p class="text-sm mb-3">步步高升，前程似锦，虎虎生风，健康成长</p>
+                        <div class="text-xs opacity-75">2024-10-28 抽取</div>
+                    </div>
+                </div>
+                
+                <div class="fortune-card">
+                    <div class="relative z-10">
+                        <div class="text-2xl mb-2">🌟</div>
+                        <h3 class="font-bold text-lg mb-2">福星高照</h3>
+                        <p class="text-sm mb-3">虎头虎脑，聪明伶俐，吉祥如意，福星高照</p>
+                        <div class="text-xs opacity-75">2024-10-25 抽取</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="py-4 px-4">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="section-title text-lg mb-4">我的服务</h2>
+            <div class="grid grid-cols-2 gap-4">
+                <button class="feature-card text-left" onclick="viewOrders()">
+                    <div class="flex items-center mb-2">
+                        <span class="text-2xl mr-3">📦</span>
+                        <div>
+                            <h3 class="font-medium text-sm">订单管理</h3>
+                            <p class="text-xs text-gray-500">查看所有订单</p>
+                        </div>
+                    </div>
+                </button>
+                
+                <button class="feature-card text-left" onclick="customizationService()">
+                    <div class="flex items-center mb-2">
+                        <span class="text-2xl mr-3">🎨</span>
+                        <div>
+                            <h3 class="font-medium text-sm">个性定制</h3>
+                            <p class="text-xs text-gray-500">专属设计服务</p>
+                        </div>
+                    </div>
+                </button>
+                
+                <button class="feature-card text-left" onclick="customerService()">
+                    <div class="flex items-center mb-2">
+                        <span class="text-2xl mr-3">💬</span>
+                        <div>
+                            <h3 class="font-medium text-sm">在线客服</h3>
+                            <p class="text-xs text-gray-500">24小时服务</p>
+                        </div>
+                    </div>
+                </button>
+                
+                <button class="feature-card text-left" onclick="settings()">
+                    <div class="flex items-center mb-2">
+                        <span class="text-2xl mr-3">⚙️</span>
+                        <div>
+                            <h3 class="font-medium text-sm">设置</h3>
+                            <p class="text-xs text-gray-500">个人偏好设置</p>
+                        </div>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <nav class="nav-bottom fixed bottom-0 left-0 right-0 z-50">
+        <div class="flex justify-around items-center py-3 px-4">
+            <a href="index.html" class="nav-item flex flex-col items-center">
+                <span class="text-lg mb-1">🏠</span>
+                <span class="text-xs">首页</span>
+            </a>
+            <a href="products.html" class="nav-item flex flex-col items-center">
+                <span class="text-lg mb-1">👟</span>
+                <span class="text-xs">产品</span>
+            </a>
+            <a href="story.html" class="nav-item flex flex-col items-center">
+                <span class="text-lg mb-1">📚</span>
+                <span class="text-xs">品牌故事</span>
+            </a>
+            <a href="profile.html" class="nav-item active flex flex-col items-center">
+                <span class="text-lg mb-1">👤</span>
+                <span class="text-xs">我的</span>
+            </a>
+        </div>
+    </nav>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate feature cards on load
+            anime({
+                targets: '.feature-card',
+                opacity: [0, 1],
+                translateY: [30, 0],
+                duration: 600,
+                delay: anime.stagger(100),
+                easing: 'easeOutQuad'
+            });
+
+            // Animate memory items on load
+            anime({
+                targets: '.memory-item',
+                opacity: [0, 1],
+                translateX: [-30, 0],
+                duration: 800,
+                delay: anime.stagger(150),
+                easing: 'easeOutQuad'
+            });
+
+            // Update progress bar animation
+            setTimeout(() => {
+                const progressBar = document.querySelector('.progress-fill');
+                if (progressBar) {
+                    anime({
+                        targets: progressBar,
+                        width: '60%',
+                        duration: 1500,
+                        easing: 'easeOutQuad'
+                    });
+                }
+            }, 1000);
+        });
+
+        // Interactive functions
+        function openARMeasure() {
+            alert('AR智能量体功能即将推出！\n\n功能特色：\n• 手机摄像头智能测量\n• 3D脚型建模\n• 精准尺码推荐\n• 虚拟试穿效果');
+        }
+
+        function generateFortune() {
+            const fortunes = [
+                "小虎生威，步步高升，前程似锦",
+                "虎虎生风，健康成长，福星高照",
+                "虎头虎脑，聪明伶俐，吉祥如意",
+                "虎步生风，一帆风顺，万事如意",
+                "金虎送福，财运亨通，事业有成",
+                "虎跃龙腾，前程似锦，梦想成真"
+            ];
+            const randomFortune = fortunes[Math.floor(Math.random() * fortunes.length)];
+            alert(`🎊 新运势签生成 🎊\n\n${randomFortune}\n\n已添加到您的运势签收藏！`);
+        }
+
+        function openLiveStream() {
+            alert('绣娘直播即将开始！\n\n直播内容：\n• 虎头鞋制作过程\n• 刺绣技艺展示\n• 互动问答环节\n• 限时优惠活动\n\n开播时间：今晚 8:00');
+        }
+
+        function viewNotifications() {
+            alert('📱 最新消息通知 📱\n\n1. 您的生肖定制虎头鞋制作进度已更新\n2. 绣娘直播今晚8点开始，不要错过\n3. 新品上市，金虎会员专享9折优惠');
+        }
+
+        function addMemory() {
+            alert('📸 添加成长记录 📸\n\n功能即将推出：\n• 上传宝宝照片\n• 记录成长瞬间\n• 添加文字描述\n• 分享到社交平台\n\n让我们一起记录宝宝的美好时光！');
+        }
+
+        function viewOrders() {
+            alert('📦 订单管理 📦\n\n您的订单：\n1. 生肖定制虎头鞋 - 制作中 (60%)\n2. 经典红金虎头鞋 - 已完成\n3. 精品刺绣虎头鞋 - 已发货\n\n点击查看详细信息');
+        }
+
+        function customizationService() {
+            alert('🎨 个性定制服务 🎨\n\n定制选项：\n• 宝宝姓名刺绣\n• 生肖图案定制\n• 颜色搭配选择\n• 特殊尺寸定制\n\n定制周期：7-10个工作日\n定制费用：+50元起');
+        }
+
+        function customerService() {
+            alert('💬 在线客服 💬\n
+服务时间：24小时在线\n服务内容：\n• 产品咨询\n• 订单查询\n• 售后服务\n• 投诉建议\n\n客服热线：400-888-8888\n在线客服：点击开始对话');
+        }
+
+        function settings() {
+            alert('⚙️ 个人设置 ⚙️\n\n设置选项：\n• 个人信息管理\n• 通知设置\n• 隐私设置\n• 账号安全\n• 收货地址管理\n\n功能开发中，敬请期待！');
+        }
+    </script>
+</body>
+</html>

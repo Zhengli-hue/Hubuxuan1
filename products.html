@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>产品系列 - 虎步轩</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --jade-green: #1B3B36;
+            --warm-gold: #D4AF37;
+            --ivory: #F8F6F0;
+            --charcoal: #2C2C2C;
+            --warm-beige: #E8E2D5;
+            --cinnabar: #C73E1D;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, var(--ivory) 0%, var(--warm-beige) 100%);
+            color: var(--charcoal);
+        }
+        
+        .brand-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            color: var(--jade-green);
+        }
+        
+        .section-title {
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 600;
+            color: var(--jade-green);
+        }
+        
+        .gold-accent {
+            color: var(--warm-gold);
+        }
+        
+        .jade-bg {
+            background-color: var(--jade-green);
+        }
+        
+        .gold-bg {
+            background-color: var(--warm-gold);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, var(--jade-green), var(--warm-gold));
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(27, 59, 54, 0.3);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(27, 59, 54, 0.15);
+        }
+        
+        .nav-bottom {
+            background: rgba(248, 246, 240, 0.95);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(27, 59, 54, 0.1);
+        }
+        
+        .nav-item {
+            color: var(--jade-green);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            color: var(--warm-gold);
+        }
+        
+        .filter-btn {
+            transition: all 0.3s ease;
+            border: 1px solid var(--jade-green);
+            color: var(--jade-green);
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--jade-green);
+            color: white;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(27, 59, 54, 0.1);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tag-new {
+            background-color: var(--cinnabar);
+            color: white;
+        }
+        
+        .tag-limited {
+            background-color: var(--warm-gold);
+            color: white;
+        }
+        
+        .tag-classic {
+            background-color: var(--jade-green);
+            color: white;
+        }
+    </style>
+</head>
+<body class="pb-20">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="brand-title text-xl">虎步轩</h1>
+                    <p class="text-xs text-gray-500">精致虎头鞋系列</p>
+                </div>
+                <button class="btn-primary px-4 py-2 rounded-full text-sm" onclick="openCustomization()">
+                    个性定制
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Filter Section -->
+    <section class="py-6 px-4 bg-white border-b">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-wrap gap-2 justify-center">
+                <button class="filter-btn active px-4 py-2 rounded-full text-sm" data-filter="all">全部系列</button>
+                <button class="filter-btn px-4 py-2 rounded-full text-sm" data-filter="classic">经典系列</button>
+                <button class="filter-btn px-4 py-2 rounded-full text-sm" data-filter="limited">限量系列</button>
+                <button class="filter-btn px-4 py-2 rounded-full text-sm" data-filter="custom">定制系列</button>
+                <button class="filter-btn px-4 py-2 rounded-full text-sm" data-filter="new">新品上市</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="py-8 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="product-grid" id="productGrid">
+                <!-- Product 1 -->
+                <div class="product-card card-hover" data-category="classic">
+                    <img src="https://kimi-web-img.moonshot.cn/img/en.chinaculture.org/33f173da0963b0c138378376614bca6086eccdaa.jpg" alt="经典红金虎头鞋" class="product-image">
+                    <div class="p-4">
+                        <div class="flex flex-wrap mb-2">
+                            <span class="tag tag-classic">经典</span>
+                        </div>
+                        <h3 class="section-title text-lg mb-2">经典红金虎头鞋</h3>
+                        <p class="text-gray-600 text-sm mb-3">传统红金配色，寓意吉祥如意，采用优质丝绸面料</p>
+                        <div class="flex justify-between items-center">
+                            <span class="gold-accent font-bold text-lg">¥288</span>
+                            <button class="btn-primary px-4 py-2 rounded-full text-sm" onclick="viewProduct('classic-red-gold')">
+                                查看详情
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card card-hover" data-category="new">
+                    <img src="https://kimi-web-img.moonshot.cn/img/img.alicdn.com/509158174a0592b22a7dc9aaa719ab7e3bec9ac0.jpg" alt="青花瓷虎头鞋" class="product-image">
+                    <div class="p-4">
+                        <div class="flex flex-wrap mb-2">
+                            <span class="tag tag-new">新品</span>
+                        </div>
+                        <h3 class="section-title text-lg mb-2">青花瓷虎头鞋</h3>
+                        <p class="text-gray-600 text-sm mb-3">青花瓷纹样设计，典雅高贵，展现东方美学</p>
+                        <div class="flex justify-between items-center">
+                            <span class="gold-accent font-bold text-lg">¥328</span>
+                            <button class="btn-primary px-4 py-2 rounded-full text-sm" onclick="viewProduct('blue-white-porcelain')">
+                                查看详情
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card card-hover" data-category="custom">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.chinasprout.com/7fbd6facf54bdf2c1f9bac7d6bbc2f1781406750.jpg" alt="生肖定制虎头鞋" class="product-image">
+                    <div class="p-4">
+                        <div class="flex flex-wrap mb-2">
+                            <span class="tag tag-limited">定制</span>
+                        </div>
+                        <h3 class="section-title text-lg mb-2">生肖定制虎头鞋</h3>
+                        <p class="text-gray-600 text-sm mb-3">根据宝宝生肖个性化定制，独一无二的设计</p>
+                        <div class="flex justify-between items-center">
+                            <span class="gold-accent font-bold text-lg">¥398</span>
+                            <button class="btn-primary px-4 py-2 rounded-full text-sm" onclick="viewProduct('zodiac-custom')">
+                                查看详情
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card card-hover" data-category="limited">
+                    <img src="https://kimi-web-img.moonshot.cn/img/i.etsystatic.com/20290990200a9cdd987b1de6624703792e384402.jpg" alt="精品刺绣虎头鞋" class="product-image">
+                    <div class="p-4">
+                        <div class="flex flex-wrap mb-2">
+                            <span class="tag tag-limited">限量</span>
+                        </div>
+                        <h3 class="section-title text-lg mb-2">精品刺绣虎头鞋</h3>
+                        <p class="text-gray-600 text-sm mb-3">精湛刺绣工艺，艺术收藏级别，限量发售</p>
+                        <div class="flex justify-between items-center">
+                            <span class="gold-accent font-bold text-lg">¥468</span>
+                            <button class="btn-primary px-4 py-2 rounded-full text-sm" onclick="viewProduct('premium-embroidery')">
+                                查看详情
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card card-hover" data-category="classic">
+                    <img src="https://kimi-web-img.moonshot.cn/img/i.ebayimg.com/369a773b840d0ddfc797a00e1fe282c1a8ab2b59.jpg" alt="传统布艺虎头鞋" class="product-image">
+                    <div class="p-4">
+                        <div class="flex flex-wrap mb-2">
+                            <span class="tag tag-classic">经典</span>
+                        </div>
+                        <h3 class="section-title text-lg mb-2">传统布艺虎头鞋</h3>
+                        <p class="text-gray-600 text-sm mb-3">纯棉布艺材质，舒适透气，传统工艺制作</p>
+                        <div class="flex justify-between items-center">
+                            <span class="gold-accent font-bold text-lg">¥258</span>
+                            <button class="btn-primary px-4 py-2 rounded-full text-sm" onclick="viewProduct('traditional-cloth')">
+                                查看详情
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card card-hover" data-category="new">
+                    <img src="https://kimi-web-img.moonshot.cn/img/upload.wikimedia.org/1a5099fe13b7ac1948aa6f106270d8560936836c.JPG" alt="现代简约虎头鞋" class="product-image">
+                    <div class="p-4">
+                        <div class="flex flex-wrap mb-2">
+                            <span class="tag tag-new">新品</span>
+                        </div>
+                        <h3 class="section-title text-lg mb-2">现代简约虎头鞋</h3>
+                        <p class="text-gray-600 text-sm mb-3">简约现代设计，适合日常穿着，时尚百搭</p>
+                        <div class="flex justify-between items-center">
+                            <span class="gold-accent font-bold text-lg">¥298</span>
+                            <button class="btn-primary px-4 py-2 rounded-full text-sm" onclick="viewProduct('modern-minimal')">
+                                查看详情
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card card-hover" data-category="limited">
+                    <img src="https://kimi-web-img.moonshot.cn/img/m.media-amazon.com/8774df044f9fe97ed7e08b2f383fe9dbce26a220.jpg" alt="皇室金线虎头鞋" class="product-image">
+                    <div class="p-4">
+                        <div class="flex flex-wrap mb-2">
+                            <span class="tag tag-limited">限量</span>
+                        </div>
+                        <h3 class="section-title text-lg mb-2">皇室金线虎头鞋</h3>
+                        <p class="text-gray-600 text-sm mb-3">金线刺绣，皇室品质，尊贵象征</p>
+                        <div class="flex justify-between items-center">
+                            <span class="gold-accent font-bold text-lg">¥588</span>
+                            <button class="btn-primary px-4 py-2 rounded-full text-sm" onclick="viewProduct('royal-gold-thread')">
+                                查看详情
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card card-hover" data-category="custom">
+                    <img src="https://kimi-web-img.moonshot.cn/img/interactchina.wordpress.com/a4b19c5980a2d12d9b16f400dc4b3490d76e5b20.jpg" alt="个性化名字虎头鞋" class="product-image">
+                    <div class="p-4">
+                        <div class="flex flex-wrap mb-2">
+                            <span class="tag tag-limited">定制</span>
+                        </div>
+                        <h3 class="section-title text-lg mb-2">个性化名字虎头鞋</h3>
+                        <p class="text-gray-600 text-sm mb-3">可绣宝宝名字，专属定制，独特礼物</p>
+                        <div class="flex justify-between items-center">
+                            <span class="gold-accent font-bold text-lg">¥358</span>
+                            <button class="btn-primary px-4 py-2 rounded-full text-sm" onclick="viewProduct('personalized-name')">
+                                查看详情
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Size Guide -->
+    <section class="py-8 px-4 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="section-title text-xl text-center mb-6">尺码指南</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm border-collapse">
+                    <thead>
+                        <tr class="jade-bg text-white">
+                            <th class="p-3 text-left">尺码</th>
+                            <th class="p-3 text-left">脚长(cm)</th>
+                            <th class="p-3 text-left">适合年龄</th>
+                            <th class="p-3 text-left">建议</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b">
+                            <td class="p-3">S</td>
+                            <td class="p-3">11-12</td>
+                            <td class="p-3">0-6个月</td>
+                            <td class="p-3">新生儿首选</td>
+                        </tr>
+                        <tr class="border-b">
+                            <td class="p-3">M</td>
+                            <td class="p-3">12-13</td>
+                            <td class="p-3">6-12个月</td>
+                            <td class="p-3">学步期适用</td>
+                        </tr>
+                        <tr class="border-b">
+                            <td class="p-3">L</td>
+                            <td class="p-3">13-14</td>
+                            <td class="p-3">1-2岁</td>
+                            <td class="p-3">幼儿活动期</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3">XL</td>
+                            <td class="p-3">14-15</td>
+                            <td class="p-3">2-3岁</td>
+                            <td class="p-3">定制推荐</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="text-center mt-4">
+                <button class="btn-primary px-6 py-2 rounded-full text-sm" onclick="openARMeasure()">
+                    AR智能量体
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <nav class="nav-bottom fixed bottom-0 left-0 right-0 z-50">
+        <div class="flex justify-around items-center py-3 px-4">
+            <a href="index.html" class="nav-item flex flex-col items-center">
+                <span class="text-lg mb-1">🏠</span>
+                <span class="text-xs">首页</span>
+            </a>
+            <a href="products.html" class="nav-item active flex flex-col items-center">
+                <span class="text-lg mb-1">👟</span>
+                <span class="text-xs">产品</span>
+            </a>
+            <a href="story.html" class="nav-item flex flex-col items-center">
+                <span class="text-lg mb-1">📚</span>
+                <span class="text-xs">品牌故事</span>
+            </a>
+            <a href="profile.html" class="nav-item flex flex-col items-center">
+                <span class="text-lg mb-1">👤</span>
+                <span class="text-xs">我的</span>
+            </a>
+        </div>
+    </nav>
+
+    <script>
+        // Filter functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const productCards = document.querySelectorAll('.product-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+
+                    const filter = this.getAttribute('data-filter');
+
+                    productCards.forEach(card => {
+                        if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                            card.style.display = 'block';
+                            anime({
+                                targets: card,
+                                opacity: [0, 1],
+                                scale: [0.8, 1],
+                                duration: 500,
+                                easing: 'easeOutQuad'
+                            });
+                        } else {
+                            anime({
+                                targets: card,
+                                opacity: [1, 0],
+                                scale: [1, 0.8],
+                                duration: 300,
+                                easing: 'easeInQuad',
+                                complete: function() {
+                                    card.style.display = 'none';
+                                }
+                            });
+                        }
+                    });
+                });
+            });
+
+            // Animate product cards on load
+            anime({
+                targets: '.product-card',
+                opacity: [0, 1],
+                translateY: [50, 0],
+                duration: 800,
+                delay: anime.stagger(100),
+                easing: 'easeOutQuad'
+            });
+        });
+
+        // Product interaction functions
+        function viewProduct(productId) {
+            alert(`查看产品详情: ${productId}\n\n产品详情页面即将推出，敬请期待！`);
+        }
+
+        function openCustomization() {
+            alert('个性化定制服务即将推出！\n\n您可以选择：\n• 宝宝姓名刺绣\n• 生肖图案定制\n• 颜色搭配选择\n• 特殊尺寸定制');
+        }
+
+        function openARMeasure() {
+            alert('AR智能量体功能即将推出！\n\n通过手机摄像头：\n• 精准测量宝宝脚长\n• 智能推荐合适尺码\n• 3D预览穿着效果\n• 减少退换货烦恼');
+        }
+    </script>
+</body>
+</html>
